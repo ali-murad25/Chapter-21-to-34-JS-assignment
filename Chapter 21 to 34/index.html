@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    									// chapter # 21-25
+
+
+Task 1 Write a program that takes two user inputs for first and last name using prompt and merge them in a new variable titled fullName. Greet the user using his full name. 
+
+<script>
+    var first = prompt("Enter First Name ","your name plz")
+    var last = prompt("Enter last Name ","your last name plz")
+    var full = first +" "+ last;
+    alert("welcome "+full)
+</script>
+
+Task 2 Write a program to take a user input about his favorite mobile phone model. Find and display the length of user input in your browser.
+
+<script>
+        var str = prompt("enter your favourite cell phone")
+        var numb = str.length
+
+        for  (var i = 0 ; i < numb ; i++){
+        if (str.slice(i, i + 3) === " "){
+            alert("No double spaces")
+            break;
+            }
+        }
+        document.write("length is "+ numb)
+</script>
+
+Task 3 Write a program to find the index of letter “n” in the word “Pakistani” and display the result in your browser.
+
+    <script>
+        var lett = 'pakistani';
+        var ind = lett.indexOf('n')
+        document.write('string is Pakistani <br>');
+        document.write('index of n is '+ind)
+    </script>
+
+Task 4 Write a program to find the last index of letter “l” in the word “Hello World” and display the result in your browser.
+
+
+    <script>
+        var lett = 'hello world';
+        var ind = lett.lastIndexOf('l')
+        document.write('string is hello world <br>');
+        document.write('Last index of l is '+ind)
+    </script>
+
+Task 5 Write a program to find the character at 3rd index in the word “Pakistani” and display the result in your browser.
+
+    <script>
+        var lett = 'pakistani';
+        var ind = lett.charAt(3)
+        document.write('string is Pakistani <br>');
+        document.write('index of i is '+ind)
+    </script>
+
+Task 6 Repeat Q1 using string concat() method.
+
+    <script>
+        var first = prompt("Enter First Name ","your name plz")
+        var last = prompt("Enter last Name ","your last name plz")
+        var full = first.concat(" ",last)
+        alert("welcome "+full)
+    </script>
+
+Task 7 Write a program to replace the “Hyder” to “Islam” in the word “Hyderabad” and display the result in your browser.
+
+    <script>
+        var str = 'Hyderabad';
+        var rep = str.replace('Hyder','Islam')
+        document.write(rep)
+    </script>
+
+Task 8 Write a program to replace all occurrences of “and” in the string with “&” and display the result in your browser.
+
+    <script>
+        var message = 'Ali and Sami are best friends. They play cricket and football together.';
+        var rep = message.replace(/and/g,"&")
+        document.write(rep)
+    </script>
+
+Task 9 Write a program that converts a string “472” to a number 472. Display the values & types in your browser.
+
+    <script>
+        var str = "472";
+        var con = Number(str)
+        document.write("Value : <br>")
+        document.write("string :"+ str +"<br>")
+        document.write("Value : <br>")
+        document.write("number : " + con)
+    </script>
+
+Task 10 Write a program that take a URL as user input in the following format: (www.facebook.com / www.yahoo.com ). Extract the domain name & show in your browser.
+
+    <script>
+        var url = prompt("Enter a URL (e.g. www.facebook.com):");
+        var parts = url.split(".");
+        var domainName = parts[1];
+        document.write("Domain name is: " + domainName);
+    </script>
+
+Task 11 Write a program that takes user input. Convert and show the input in capital letters.
+
+    <script>
+        var userInput = prompt("Enter any text:");
+        var capitalText = userInput.toUpperCase();
+        document.write("Capital letters: " + capitalText);
+    </script>
+
+Task 12 Write a program that takes user input. Convert and show the input in small letters.
+
+    <script>
+        var userInput = prompt("Enter any text:");
+        var smallText = userInput.toLowerCase();
+        document.write("Small letters: " + smallText);
+    </script>
+
+Task 13 Write a program that takes user input. Convert and show the input in title case.
+
+    <script>
+        var userInput = prompt("Enter any text:");
+        var words = userInput.toLowerCase().split(" ");
+        var titleCase = "";
+
+        for (var i = 0; i < words.length; i++) {
+        titleCase += words[i].charAt(0).toUpperCase() + words[i].slice(1) + " ";
+        }
+        document.write("Title Case: " + titleCase);
+    </script>
+
+Task 14 Write a program that converts the variable num to string. var num = 35.36 ; Remove the dot to display “3536” display in your browser.
+
+    <script>
+            var num = 35.36
+            var str = num.toString();
+            str = str.replace(".","")
+            document.write('number '+num+'<br>')
+            document.write('Result '+str)
+    </script>
+
+Task 15 Write a program to display the value of x in your browser if a=”3” and b=”3”? x = a + b
+
+    <script>
+        var a = "3";
+        var b = "3";
+        var x = a + b;
+        document.write("The value of x is: " + x);
+    </script>
+
+Task 16 Write a program to display the value of y in your browser if a=”3” and b=”3”? y = a - b;
+
+    <script>
+        var a = "3";
+        var b = "3";
+        var y = a - b;
+        document.write("The value of y is: " + y);
+    </script>
+
+Task 17 Write a program to take user input and store username in a variable. If the username contains any special symbol among [@ . , !], prompt the user to enter a valid username. For character codes of [@ . , !], refer to ASCII table at the end of this document.
+
+    <script>
+        var username = prompt("Enter your username:");
+        function isValidUsername(name) {
+        for (var i = 0; i < name.length; i++) {
+        var charCode = name.charCodeAt(i);
+        if (charCode === 64 || charCode === 46 || charCode === 44 || charCode === 33) {
+            return false;
+        }
+        }
+        return true;
+        }
+        username
+        if (!isValidUsername(username)) {
+        alert("Please enter a valid username (no @ , . ! allowed)");
+        } else {
+        alert("Username accepted: " + username);
+        }
+    </script>
+
+Task 18 You have an array A = [cake”, “apple pie”, “cookie”, “chips”, “patties”] Write a program to enable “search by user input” in an array. After searching, prompt the user whether the given item is
+	    found in the list or not.Note: Perform case insensitive search. Whether the user enters cookie, Cookie, COOKIE or coOkIE, program should inform about its availability. Example:
+
+    <script>
+        var A = ["cake", "apple pie", "cookie", "chips", "patties"];
+        var searchItem = prompt("Enter the item you want to search:");
+
+        var lowerSearchItem = searchItem.toLowerCase();
+        var found = false;
+
+        for (var i = 0; i < A.length; i++) {
+        if (A[i].toLowerCase() === lowerSearchItem) {
+        found = true;
+        break;
+        }
+        }
+
+        if (found) {
+        alert(searchItem + " is available in the list.");
+        } else {
+        alert(searchItem + " is not available in the list.");
+        }
+    </script>
+
+Task 19 Write a program to take two input strings. Using string comparison, tell which string is greater than other or if they both are equal.
+
+    <script>
+        var string1 = prompt("Enter the first string:");
+        var string2 = prompt("Enter the second string:");
+        if (string1 === string2) {
+        alert("Both strings are equal.");
+        } else if (string1 > string2) {
+        alert("The first string (" + string1 + ") is greater than the second string (" + string2 + ").");
+        } else {
+        alert("The second string (" + string2 + ") is greater than the first string (" + string1 + ").");
+        }
+    </script>
+
+Task 20 Write a program to take password as an input from user. The password must qualify these requirements: a. It should contain alphabets and numbers b. It should not start with a number c. It must at least 6 characters long
+	    If the password does not meet above requirements, prompt the user to enter a valid password. For character codes of a-z, A-Z & 0-9, refer to ASCII table at the end of this document.
+
+    <script>
+        function isValidPassword(password) {
+        if (password.length < 6) {
+        return false;
+        }
+        var firstCharCode = password.charCodeAt(0);
+        if (firstCharCode >= 48 && firstCharCode <= 57) {
+        return false;
+        }
+        var hasLetter = false;
+        var hasNumber = false;
+
+        for (var i = 0; i < password.length; i++) {
+        var charCode = password.charCodeAt(i);
+        if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122)) {
+            hasLetter = true;
+        }
+        if (charCode >= 48 && charCode <= 57) {
+            hasNumber = true;
+        }
+        }
+
+        return hasLetter && hasNumber;
+        }
+        var password = prompt("Enter your password:");
+        while (!isValidPassword(password)) {
+        password = prompt("Invalid password! Password must:\n- Be at least 6 characters\n- Start with a letter\n- Contain both letters and numbers\nPlease enter a valid password:");
+        }
+        alert("Password accepted!");
+    </script>
+
+Task 21 Write a program to convert the following string to an array using string split method. var university = “University of Karachi”; Display the elements of array in your browser.
+
+    <script>
+    var university = "Saylani web portal";
+    var arr = university.split("");
+    for (var i = 0; i < arr.length; i++) {
+    document.write(arr[i] + "<br>");
+    }
+    </script>
+
+Task 22 Write a program to display the last character of a user input.
+
+    <script>
+        var userInput = prompt("Enter any text:");
+        var lastChar = userInput.charAt(userInput.length - 1);
+        document.write("The last character is: " + lastChar);
+    </script>
+
+Task 23 You have a string “The quick brown fox jumps over the lazy dog”. Write a program to count number of occurrences of word “the” in given string.
+
+    <script>
+        var text = "The quick brown fox jumps over the lazy dog";
+        var lowerText = text.toLowerCase();
+        var words = lowerText.split(" ");
+        var count = 0;
+        for (var i = 0; i < words.length; i++) {
+        if (words[i] === "the") {
+        count++;
+        }
+        }
+        document.write("The word 'the' occurs " + count + " times in the string.");
+    </script>
+
+Task 24 Write a program to count number of vowels & consonants in given string var str = “Pakistan”; 
+
+    <script>
+        var str = "Pakistan";
+        var lowerStr = str.toLowerCase();
+        var vowelsCount = 0;
+        var consonantsCount = 0;
+        for (var i = 0; i < lowerStr.length; i++) {
+        var ch = lowerStr.charAt(i);
+        if (ch >= 'a' && ch <= 'z') {
+        if (ch === 'a' || ch === 'e' || ch === 'i' || ch === 'o' || ch === 'u') {
+            vowelsCount++;
+        } else {
+            consonantsCount++;
+        }
+        }
+        }
+        document.write("In the string '" + str + "':<br>");
+        document.write("Number of vowels: " + vowelsCount + "<br>");
+        document.write("Number of consonants: " + consonantsCount);
+    </script>
+
+											// chapter # 26-34 
+
+Task 1 Write a program that takes a positive integer from user & display the following in your browser. a. number b. round off value of the number c. floor value of the number d. ceil value of the number
+
+    <script>
+        var num = +prompt('Enter a No.' );
+        var roun = Math.round(num);
+        var cei = Math.ceil(num)
+        var flo = Math.floor(num)
+        document.write("Number : "+num + "<br>")
+        document.write("Round of value : "+roun + "<br>")
+        document.write("Ceil value : "+cei + "<br>")
+        document.write("floor value : "+flo + "<br>")
+    </script>
+
+Task 2 Write a program that takes a negative integer from user & display the following in your browser. a. number b. round off value of the number c. floor value of the number d. ceil value of the number
+
+    <script>
+        var num = parseFloat(prompt("Enter a negative number:"));
+        document.write("Number: " + num + "<br>");
+        document.write("Round off value: " + Math.round(num) + "<br>");
+        document.write("Floor value: " + Math.floor(num) + "<br>");
+        document.write("Ceil value: " + Math.ceil(num) + "<br>");
+    </script>
+
+Task 3 Write a program that takes a positive floating point number from user & display the following in your browser. a. number b. round off value of the number c. floor value of the number d. ceil value of the number
+
+    <script>
+        var num = parseFloat(prompt("Enter a positive floating-point number:"));
+        document.write("Number: " + num + "<br>");
+        document.write("Round off value: " + Math.round(num) + "<br>");
+        document.write("Floor value: " + Math.floor(num) + "<br>");
+        document.write("Ceil value: " + Math.ceil(num) + "<br>");
+    </script>
+
+Task 4 Write a program that takes a negative floating point number from user & display the following in your browser. a. number b. round off value of the number c. floor value of the number d. ceil value of the number 
+
+    <script>
+        var num = parseFloat(prompt("Enter a negative floating-point number:"));
+        document.write("Number: " + num + "<br>");
+        document.write("Round off value: " + Math.round(num) + "<br>");
+        document.write("Floor value: " + Math.floor(num) + "<br>");
+        document.write("Ceil value: " + Math.ceil(num) + "<br>");
+    </script>
+
+Task 5 Write a program that displays the absolute value of a number. E.g. absolute value of -4 is 4 & absolute value of 5 is 5
+
+    <script>
+        var num = parseFloat(prompt("Enter any number:"));
+        var absValue = Math.abs(num);
+        document.write("The absolute value of " + num + " is " + absValue);
+    </script>
+
+Task 6 Write a program that simulates a dice using random() method of JS Math class. Display the value of dice in your browser.
+
+    <script>
+        var num = Math.random()*6;
+        num = Math.round(num) 
+        document.write('random dice value is : '+num)
+    </script>
+
+Task 7 Write a program that simulates a coin toss using random() method of JS Math class. Display the value of coin in your browser.
+
+    <script>
+        var head = prompt("Heads user name...")
+        var tail = prompt("Tails user name .. ")
+        var num = Math.random()*2;
+        num = Math.floor(num)
+        console.log(num)
+        if (num === 0){
+        alert("heads "+head+ " win the toss")
+        }
+        else{
+        alert("tails "+tail+" win the toss")
+        }
+    </script>
+
+Task 8 Write a program that shows a random number between 1 and 100 in your browser.
+
+    <script>
+        var num = Math.random()
+        num =  num.toString() 
+        num = num.slice(2,4)
+        document.write("Random number between 1 to 100 is : "+ num)
+    </script>
+
+Task 9 Write a program that asks the user about his weight. Parse the user input and display his weight in your browser. Possible user inputs can be: a. 50 b. 50kgs c. 50.2kgs d. 50.2kilograms
+
+    <script>
+        var weightInput = prompt("Enter your weight (e.g., 50, 50kgs, 50.2kgs, 50.2kilograms):");
+        var weight = parseFloat(weightInput);
+        document.write("Your weight is: " + weight + " kilograms");
+    </script>
+
+Task 10 Write a program that stores a random secret number from 1 to 10 in a variable. Ask the user to input a number between 1 and 10. If the user input equals the secret number, congratulate the user.
+
+    <script>
+        var secretNumber = Math.floor(Math.random() * 10) + 1;
+        var userGuess = parseInt(prompt("Guess the secret number between 1 and 10:"));
+        if (userGuess === secretNumber) {
+        alert("Congratulations! You guessed the secret number.");
+        } else {
+        alert("Sorry, the secret number was " + secretNumber + ". Try again!");
+        }
+    </script>
+
+Task 11 Write a program that displays current date and time in your browser.
+
+    <script>
+        var a = new Date();
+        document.write(a)
+    </script>
+
+Task 12 Write a program that alerts the current month in words. For example December.
+
+    <script>
+        var a = new Date();
+        var b = a.toString();
+        var c = b.slice(4,8);
+        document.write("current Month "+c)
+    </script>
+
+Task 13 Write a program that alerts the first 3 letters of the current day, for example if today is Sunday then alert will show Sun.
+
+    <script>
+        var a = new Date();
+        var b = a.toString();
+        var c = b.slice(0,3)
+        document.write("Today is "+c)
+    </script>
+
+Task 14 Write a program that displays a message “It’s Fun day” if its Saturday or Sunday today.
+
+    <script>
+        var today = new Date();
+        var day = today.getDay();
+        if (day === 0 || day === 6) {
+        document.write("It's Fun day");
+        } else {
+        document.write("It's a regular weekday");
+        }
+    </script>
+
+Task 15 Write a program that shows the message “First fifteen days of the month” if the date is less than 16th of the month else shows “Last days of the month”.
+
+    <script>
+        var a = new Date();
+        var b = a.toString();
+        var c = b.slice(8,10)
+        if (c < 16){
+        alert("First fifteen days of the month")
+        }
+        else{
+        alert("Last days of the month")
+        }
+    </script>
+
+Task 16 Write a program that determines the minutes since midnight, Jan. 1, 1970 and assigns it to a variable that hasn't been declared beforehand. Use any variable you like to represent the Date object.
+
+    <script>
+        var a = new Date();
+        var millsSince = a.getTime();
+        document.write(a+'<br>')
+        document.write("Miliseconds since jan,1 ,1970"+millsSince+"<br>");
+        var hor = millsSince/1000/60/60
+        document.write("Minutes since jan 1,1970"+hor)
+    </script>
+
+Task 17 Write a program that tests whether it's before noon and alert “Its AM” else “its PM”.
+
+    <script>
+        var a = new Date();
+        var b = a.toString();
+        var c = b.slice(16,18);
+        if (c <12){
+        alert("it's AM")
+        }
+        else{
+        alert("it's PM")
+        }
+    </script>
+
+Task 18 Write a program that creates a Date object for the last day of the last month of 2020 and assigns it to variable named laterDate.
+
+    <script>
+        var laterDate = new Date(2020, 11, 31);
+        document.write("Later date: " + laterDate);
+    </script>
+
+Task 19 Create a date object of the starting date of this Ramadan and alert the number of days past since 1st Ramadan? Note: 1st Ramadan was on June 18, 2015.
+
+    <script>
+        var ramadanStart = new Date(2015, 5, 18);
+        var today = new Date();
+        var diffInMs = today - ramadanStart;
+        var daysPassed = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
+        alert("Number of days passed since 1st Ramadan 2015: " + daysPassed);
+    </script>
+
+Task 20 Write a program that displays in your browser the seconds that elapsed between the reference date and the beginning of 2015.
+
+    <script>
+        var start2015 = new Date(2015, 0, 1);
+        var now = new Date();
+        var diffInMs = now - start2015;
+        var diffInSeconds = Math.floor(diffInMs / 1000);
+        document.write("Seconds elapsed since the beginning of 2015: " + diffInSeconds);
+    </script>
+
+Task 21 Create a Date object for the current date and time. Extract the hours, reset the date object an hour ahead and finally display the date object in your browser.
+
+
+    <script>
+        var currentDate = new Date();
+        var currentHours = currentDate.getHours();
+        document.write("Current hours: " + currentHours + "<br>");
+        currentDate.setHours(currentHours + 1);
+        document.write("Date and time one hour ahead: " + currentDate);
+    </script>
+
+Task 22 Write a program that creates a date object and show the date in an alert box that is reset to 100 years back?
+
+    <script>
+        let currentDate = new Date();
+        currentDate.setFullYear(currentDate.getFullYear() - 100);
+        alert("Date 100 years back: " + currentDate);
+    </script>
+
+Task 23 Write a program to ask the user about his age. Calculate and show his birth year in your browser.
+
+    <script>
+        let age = prompt("Please enter your age:");
+        let currentYear = new Date().getFullYear();
+        let birthYear = currentYear - age;
+        document.write("<h2>Your birth year is: " + birthYear + "</h2>");
+    </script>
+
+Task 24 Write a program to generate your K-Electric bill in your browser. All the amounts should be rounded off to 2 decimal places. Display the following fields:
+	    a. Customer Name b. Current Month c. Number of units d. Charges per unit e. Net Amount Payable (within Due Date) f. Late Payment Surcharge g. Gross Amount Payable (after Due Date)
+
+    <script>
+var customerName = prompt("Enter Customer Name:");
+var currentMonth = new Date().toLocaleString('default', { month: 'long' });
+var numberOfUnits = parseFloat(prompt("Enter Number of Units Consumed:"));
+var chargesPerUnit = parseFloat(prompt("Enter Charges per Unit:"));
+
+var netAmountPayable = numberOfUnits * chargesPerUnit;
+var latePaymentSurcharge = 350;
+var grossAmountPayable = netAmountPayable + latePaymentSurcharge;
+
+netAmountPayable = netAmountPayable.toFixed(2);
+grossAmountPayable = grossAmountPayable.toFixed(2);
+latePaymentSurcharge = latePaymentSurcharge.toFixed(2);
+
+document.write("<h1>K-Electric Bill</h1>");
+document.write("<p><strong>Customer Name:</strong> " + customerName + "</p>");
+document.write("<p><strong>Month:</strong> " + currentMonth + "</p>");
+document.write("<p><strong>Number of Units:</strong> " + numberOfUnits + "</p>");
+document.write("<p><strong>Charges per Unit:</strong> " + chargesPerUnit.toFixed(2) + "</p>");
+document.write("<p><strong>Net Amount Payable (within Due Date):</strong> " + netAmountPayable + "</p>");
+document.write("<p><strong>Late Payment Surcharge:</strong> " + latePaymentSurcharge + "</p>");
+document.write("<p><strong>Gross Amount Payable (after Due Date):</strong> " + grossAmountPayable + "</p>");
+    </script>
+</body>
+</html>
